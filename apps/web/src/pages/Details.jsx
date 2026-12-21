@@ -4,7 +4,7 @@ import axios from "axios";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../Redux/cartSlice";
-import { API, API_URL } from "../lib/api.js";
+import { API, imageUrl } from "../lib/api.js";
 
 export default function Details() {
   const dispatch = useDispatch();
@@ -64,7 +64,7 @@ export default function Details() {
         <div className="col-lg-6">
           <div className="details-image">
             <img
-              src={`${API_URL}${data.image}`}
+              src={imageUrl(data.image)}
               alt={data.name}
               className="details-product-image"
             />

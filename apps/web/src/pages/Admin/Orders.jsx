@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "./Orders.css";
 import { useSelector } from "react-redux";
-import { API, API_URL } from "../../lib/api.js";
+import { API, imageUrl } from "../../lib/api.js";
 
 export default function AdminOrders() {
   const [orders, setOrders] = useState([]);
@@ -155,7 +155,7 @@ export default function AdminOrders() {
                 {selectedOrder.products.map((item, index) => (
                   <div key={index} className="modal-product">
                     <img
-                      src={`${API_URL}${item.product?.image}`}
+                      src={imageUrl(item.product?.image)}
                       alt={item.product?.name}
                       className="order-product-img"
                     />

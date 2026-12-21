@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import "./Register.css";
 import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { AUTH_API } from "../../lib/api.js";
 
 function Register() {
   const [name, setName] = useState("");
@@ -15,7 +16,7 @@ function Register() {
   const handleupdate = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(`${import.meta.env.VITE_API}/register`, {
+      const res = await axios.post(`${AUTH_API}/register`, {
         name,
         email,
         password,

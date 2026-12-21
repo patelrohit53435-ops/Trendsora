@@ -1,7 +1,7 @@
 import React from "react";
 import "./Cart.css";
 import { useDispatch, useSelector } from "react-redux";
-import { API_URL } from "../lib/api.js";
+import { imageUrl } from "../lib/api.js";
 import { NavLink } from "react-router-dom";
 import {
   clearCart,
@@ -41,7 +41,7 @@ export default function Cart() {
                         <NavLink to={`/details/${v._id}`}>
                           {" "}
                           <img
-                            src={`${API_URL}${v.image}`}
+                            src={imageUrl(v.image)}
                             className="cartheight mt-1 mb-1"
                             alt={v.name}
                           />

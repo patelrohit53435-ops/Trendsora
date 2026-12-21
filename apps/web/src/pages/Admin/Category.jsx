@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useSelector } from "react-redux";
+import { API } from "../../lib/api.js";
 
 export default function Category() {
   const [name, setName] = useState("");
@@ -12,7 +13,7 @@ export default function Category() {
   const getAllCategories = async () => {
     try {
       const res = await axios.get(
-        `${import.meta.env.VITE_CATEGORY_API}/all-category`,
+        `${API}/category/all-category`,
       );
 
       if (res.data.success) {
@@ -32,7 +33,7 @@ export default function Category() {
 
     try {
       const res = await axios.post(
-        `${import.meta.env.VITE_CATEGORY_API}/create-category`,
+        `${API}/category/create-category`,
         { name, slug },
         {
           headers: {
@@ -57,7 +58,7 @@ export default function Category() {
   const handleDelete = async (id) => {
     try {
       const res = await axios.delete(
-        `${import.meta.env.VITE_CATEGORY_API}/delete-category/${id}`,
+        `${API}/category/delete-category/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,

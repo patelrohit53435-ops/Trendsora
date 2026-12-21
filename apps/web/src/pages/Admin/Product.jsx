@@ -3,7 +3,7 @@ import "./Product.css";
 import axios from "axios";
 import { FiEdit, FiTrash2 } from "react-icons/fi";
 import { useSelector } from "react-redux";
-import { API, API_URL } from "../../lib/api.js";
+import { API, imageUrl } from "../../lib/api.js";
 
 export default function Product() {
   const [showForm, setShowForm] = useState(false);
@@ -217,7 +217,7 @@ export default function Product() {
         {products.map((item) => (
           <div className="product-card" key={item._id}>
             <div className="product-image">
-              <img src={`${API_URL}${item.image}`} alt={item.name} />
+              <img src={imageUrl(item.image)} alt={item.name} />
 
               <div className="product-actions">
                 <button

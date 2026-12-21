@@ -54,7 +54,7 @@ trendora/
    npm install
    ```
 
-2. Create `apps/api/.env`:
+2. Create `apps/api/.env` (see `apps/api/.env.example`):
 
    ```env
    PORT=5000
@@ -63,15 +63,15 @@ trendora/
    CLIENT_URL=http://localhost:5173
    ```
 
-3. Create `apps/web/.env`:
+   `BLOB_READ_WRITE_TOKEN` is optional in development. Without it, uploads are saved to `apps/api/uploads`.
+
+3. Optional: create `apps/web/.env` only if the API is not on the same origin:
 
    ```env
    VITE_API_URL=http://localhost:5000
-   VITE_API=http://localhost:5000/api/auth
-   VITE_CATEGORY_API=http://localhost:5000/api/category
    ```
 
-   `VITE_API_URL` is the backend address. `VITE_API` and `VITE_CATEGORY_API` are used by the login, register, admin user, and category pages.
+   By default the web app calls `/api` and `/uploads` on its own origin. In local dev, Vite proxies those paths to `http://localhost:5000`.
 
 4. Start both apps:
 
@@ -157,6 +157,16 @@ User dashboard: `/dashboard/user`.
 
 ## Deployment
 
+### Vercel (services)
+
+The root `vercel.json` deploys both apps as one Vercel project. `api` is reachable at `/api` and `/uploads`. `web` serves all other paths. No service bindings are used because the browser calls the API directly.
+
+Set `Mongo_URL`, `JWT_SECRET`, `NODE_ENV=production`, and `CLIENT_URL` (the public site address, for example `https://your-app.vercel.app`) in the Vercel project environment variables. Leave `VITE_API_URL` unset.
+
+Create a Blob store in the Vercel project. Vercel sets `BLOB_READ_WRITE_TOKEN` for you. The API uses Vercel Blob for new product images, because Vercel functions do not keep files on local disk. Old `/uploads/...` images are still served from the files in `apps/api/uploads`.
+
+The API stops on start if `Mongo_URL` or `JWT_SECRET` is missing.
+
 ### Web app (Netlify)
 
 - The site address is `https://trendsora.netlify.app/`.
@@ -169,4 +179,4 @@ User dashboard: `/dashboard/user`.
 - Set `NODE_ENV=production`.
 - Set `Mongo_URL`, `JWT_SECRET`, and `CLIENT_URL` (`https://trendsora.netlify.app`).
 - CORS allows only `CLIENT_URL`, the Netlify address, and local dev when not in production.
-- Uploaded images are saved on local disk in `apps/api/uploads`. Use a server with a persistent disk, or move uploads to file storage before you scale.
+- Uploaded images are saved in Vercel Blob when `BLOB_READ_WRITE_TOKEN` is set. Without it, they are saved on local disk in `apps/api/uploads`.

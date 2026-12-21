@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { wishlistItem, clearWishlist } from "../Redux/wishlistSlice.js";
 import { useNavigate } from "react-router-dom";
 import { FiHeart, FiTrash2, FiShoppingBag } from "react-icons/fi";
-import { API_URL } from "../lib/api.js";
+import { imageUrl } from "../lib/api.js";
 import "./Wishlist.css";
 
 function Wishlist() {
@@ -41,7 +41,7 @@ function Wishlist() {
             {wishlistItems.map((v) => (
               <div className="wishlist-card" key={v._id}>
                 <div className="wishlist-image">
-                  <img src={`${API_URL}${v.image}`} alt={v.name} />
+                  <img src={imageUrl(v.image)} alt={v.name} />
 
                   <button
                     className="remove-heart"

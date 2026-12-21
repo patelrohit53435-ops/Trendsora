@@ -4,6 +4,9 @@
   "private": true,
   "description": "Trendora online shop (monorepo)",
   "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "workspaces": [
     "apps/*"
   ],

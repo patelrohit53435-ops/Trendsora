@@ -1,20 +1,17 @@
 import mongoose from "mongoose";
-import colors from "colors"
-import dns from "dns"
+import colors from "colors";
+import dns from "node:dns";
 
 dns.setServers(["8.8.8.8", "1.1.1.1"]);
 
-
-
 const ConnectDB = async () => {
-    try {
+  if (!process.env.Mongo_URL) {
+    throw new Error("Mongo_URL is not set");
+  }
 
-        const con = await mongoose.connect(process.env.Mongo_URL)
-        console.log(`connected to mongoDB ${con.connection.host}`.bgGreen)
-        
-    } catch (error) {
-        console.log(`error in ${error}`.bgRed)
-    }
-}
+  const con = await mongoose.connect(process.env.Mongo_URL);
+  console.log(`connected to mongoDB ${con.connection.host}`.bgGreen);
+  return con;
+};
 
-export default ConnectDB
+export default ConnectDB;

@@ -6,6 +6,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import axios from "axios";
 import { loginSuccess } from "../../Redux/authSlice";
 import { useDispatch } from "react-redux";
+import { AUTH_API } from "../../lib/api.js";
 
 function Login() {
   const [email, setEmail] = useState("");
@@ -18,7 +19,7 @@ function Login() {
   const handleupdate = async (e) => {
     e.preventDefault();
     try {
-      const res = await axios.post(`${import.meta.env.VITE_API}/login`, {
+      const res = await axios.post(`${AUTH_API}/login`, {
         email,
         password,
       });

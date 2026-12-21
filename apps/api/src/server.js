@@ -14,7 +14,14 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const uploadsDir = path.resolve(__dirname, "../uploads");
 
 dotenv.config({ path: path.resolve(__dirname, "../.env") });
-ConnectDB();
+
+// Stop early if a required setting is missing.
+const requiredEnv = ["Mongo_URL", "JWT_SECRET"];
+const missingEnv = requiredEnv.filter((name) => !process.env[name]);
+if (missingEnv.length > 0) {
+  console.error(`Missing environment variables: ${missingEnv.join(", ")}`);
+  process.exit(1);
+}
 
 const app = express();
 
@@ -33,8 +40,19 @@ app.use(
     },
   })
 );
-app.use(express.json());
-app.use("/uploads", express.static(uploadsDir));
+app.use(express.json({ limit: "1mb" }));
+app.disable("x-powered-by");
+
+// Saved product images. Kept for images uploaded before Blob storage.
+app.get("/uploads/:filename", (req, res, next) => {
+  const filename = path.basename(req.params.filename);
+  if (filename !== req.params.filename) {
+    return res.status(400).end();
+  }
+  res.sendFile(path.join(uploadsDir, filename), (err) => {
+    if (err) next();
+  });
+});
 
 app.use("/api/auth", authRoutes);
 app.use("/api/product", productRoutes);
@@ -47,8 +65,34 @@ app.get("/", (req, res) => {
   });
 });
 
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: "Route not found" });
+});
+
+// Return clear errors for upload issues and hide details in production.
+app.use((err, req, res, next) => {
+  if (err?.code === "LIMIT_FILE_SIZE") {
+    return res.status(400).json({ success: false, message: "Image must be 4 MB or smaller" });
+  }
+  if (err?.message === "Only image files are allowed") {
+    return res.status(400).json({ success: false, message: err.message });
+  }
+  console.error(err);
+  res.status(500).json({ success: false, message: "Server error" });
+});
+
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`server is running on ${PORT}`.bgYellow.white);
-});
+const start = async () => {
+  try {
+    await ConnectDB();
+    app.listen(PORT, () => {
+      console.log(`server is running on ${PORT}`.bgYellow.white);
+    });
+  } catch (error) {
+    console.error(`Failed to start server: ${error.message}`);
+    process.exit(1);
+  }
+};
+
+start();

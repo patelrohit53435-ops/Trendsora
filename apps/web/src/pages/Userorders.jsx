@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { API, API_URL } from "../lib/api.js";
+import { API, imageUrl } from "../lib/api.js";
 import { useSelector } from "react-redux";
 import "./Userorder.css";
 import { NavLink } from "react-router-dom";
@@ -68,7 +68,7 @@ export default function UserOrders() {
                 <div className="order-product" key={index}>
                   <NavLink to={`/details/${item.product?._id}`}>
                     <img
-                      src={`${API_URL}${item.product?.image}`}
+                      src={imageUrl(item.product?.image)}
                       alt={item.product?.name || "Product"}
                     />
                   </NavLink>

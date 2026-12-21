@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useSelector } from "react-redux";
-import { API } from "../../lib/api.js";
+import { API, AUTH_API } from "../../lib/api.js";
 import {
   FiPackage,
   FiShoppingBag,
@@ -43,7 +43,7 @@ export default function AdminDashboard() {
   useEffect(() => {
     const getUsers = async () => {
       try {
-        const res = await axios.get(`${import.meta.env.VITE_API}/users`, {
+        const res = await axios.get(`${AUTH_API}/users`, {
           headers: {
             Authorization: `Bearer ${token}`,
           },

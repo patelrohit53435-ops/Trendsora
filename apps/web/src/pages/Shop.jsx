@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import { API, API_URL } from "../lib/api.js";
+import { API, imageUrl } from "../lib/api.js";
 import "./Shop.css";
 import { useDispatch, useSelector } from "react-redux";
 import { addToCart } from "../Redux/cartSlice.js";
@@ -166,7 +166,7 @@ export default function Shop() {
                 <div className="product-image-box">
                   <NavLink to={`/details/${v._id}`}>
                     <img
-                      src={`${API_URL}${v.image}`}
+                      src={imageUrl(v.image)}
                       className="imgh"
                       alt={v.name}
                     />

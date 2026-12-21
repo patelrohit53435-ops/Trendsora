@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import { useSelector } from "react-redux";
 import "./User.css";
+import { AUTH_API } from "../../lib/api.js";
 
 export default function User() {
   const [users, setUsers] = useState([]);
@@ -17,7 +18,7 @@ export default function User() {
 
   const getUsers = async () => {
     try {
-      const res = await axios.get(`${import.meta.env.VITE_API}/users`, {
+      const res = await axios.get(`${AUTH_API}/users`, {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -46,7 +47,7 @@ export default function User() {
   const updateUser = async () => {
     try {
       const res = await axios.put(
-        `${import.meta.env.VITE_API}/users/${id}`,
+        `${AUTH_API}/users/${id}`,
         {
           name,
           email,
@@ -80,7 +81,7 @@ export default function User() {
       if (!confirmDelete) return;
 
       const res = await axios.delete(
-        `${import.meta.env.VITE_API}/users/${id}`,
+        `${AUTH_API}/users/${id}`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
