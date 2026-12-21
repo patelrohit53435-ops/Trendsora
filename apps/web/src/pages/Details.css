@@ -1,0 +1,158 @@
+
+.details-container {
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+.details-image {
+  background: #f5f5f5;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: center;
+}
+
+.details-image img {
+  width: 100%;
+  height: 500px;
+  object-fit: contain;
+}
+
+.details-info {
+  padding: 20px 30px;
+}
+
+.details-brand {
+  color: #e83e8c;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.details-info h2 {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 15px 0;
+}
+
+.details-rating {
+  color: #f5a623;
+  margin-bottom: 20px;
+}
+
+.details-rating span {
+  color: #777;
+  font-size: 13px;
+}
+
+.details-price {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.details-description {
+  color: #777;
+  line-height: 1.8;
+}
+
+.details-option {
+  margin-top: 25px;
+}
+
+.details-option h6 {
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.size-list {
+  display: flex;
+  gap: 12px;
+}
+
+.size-list button {
+  width: 42px;
+  height: 42px;
+  background: white;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+.size-list button:hover {
+  background: #e83e8c;
+  color: white;
+}
+
+.color-list {
+  display: flex;
+  gap: 12px;
+}
+
+.color-list span {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.color-blue {
+  background: #243b64;
+}
+
+.color-black {
+  background: #111;
+}
+
+.color-grey {
+  background: grey;
+}
+
+.details-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.add-cart-btn,
+.buy-now-btn {
+  padding: 13px 25px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-cart-btn {
+  background: #e83e8c;
+  color: white;
+}
+
+.buy-now-btn {
+  background: #222;
+  color: white;
+}
+.buy-now-btn:hover {
+  background-color: #754800;
+}
+
+.details-extra {
+  margin-top: 25px;
+  color: #666;
+  font-size: 14px;
+}
+
+.details-extra p {
+  margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+  .details-image img {
+    height: 350px;
+  }
+
+  .details-info {
+    padding: 25px 5px;
+  }
+
+  .details-info h2 {
+    font-size: 24px;
+  }
+}

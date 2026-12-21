@@ -1,0 +1,34 @@
+
+.admin-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-menu a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px;
+  color: #e1e1e8;
+  text-decoration: none;
+  font-size: 15px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.admin-menu a svg {
+  font-size: 21px;
+  flex-shrink: 0;
+}
+
+.admin-menu a:hover {
+  background: #343744;
+  color: white;
+}
+
+.admin-menu a.active {
+  background: #e83e8c;
+  color: white;
+  box-shadow: 0 5px 15px rgba(232, 62, 140, 0.25);
+}

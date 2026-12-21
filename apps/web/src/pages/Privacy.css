@@ -1,0 +1,45 @@
+
+.privacy {
+  padding: 60px 8%;
+  min-height: 70vh;
+  background: #fafafa;
+}
+
+.privacy h1 {
+  text-align: center;
+  font-size: 32px;
+  color: #222;
+  margin-bottom: 20px;
+}
+
+.privacy > p {
+  text-align: center;
+  color: #777;
+  margin-bottom: 35px;
+}
+
+.privacy h3 {
+  background: white;
+  padding: 18px 25px;
+  margin-top: 18px;
+  border-radius: 8px;
+  border-left: 4px solid #e83e8c;
+  color: #333;
+  font-size: 17px;
+}
+
+.privacy h3 + p {
+  color: #666;
+  padding: 5px 25px;
+  line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+  .privacy {
+    padding: 35px 5%;
+  }
+
+  .privacy h1 {
+    font-size: 25px;
+  }
+}

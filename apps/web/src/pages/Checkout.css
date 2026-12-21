@@ -1,0 +1,21 @@
+.checkout-container {
+    margin-top: 50px;
+    margin-bottom: 50px;
+  }
+  
+  .checkout-form,
+  .checkout-summary {
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+  
+  .checkout-form label {
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+  
+  .checkout-summary {
+    background: #f8f8f8;
+  }
